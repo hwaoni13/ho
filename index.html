@@ -1,0 +1,3555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>힐링 &amp; 데일리 미니 툴킷 (5-in-1)</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F2ECE3;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --border: #E6DDD1;
+      --border-strong: #D6C9B8;
+      --text: #2D2622;
+      --text-muted: #786D63;
+      --text-subtle: #9E9287;
+      --accent: #D4755B;
+      --accent-hover: #C26249;
+      --accent-soft: #F9EAE5;
+      --sage: #6B9080;
+      --sage-soft: #E6F0EC;
+      --honey: #D99B43;
+      --honey-soft: #FAF0DF;
+      --lavender: #8B7EA8;
+      --lavender-soft: #EFEBF6;
+      --sky: #5E8CAD;
+      --sky-soft: #E5EFF6;
+      --rose: #C9768A;
+      --rose-soft: #F8E9ED;
+      --shadow-sm: 0 2px 10px rgba(45, 38, 34, 0.05);
+      --shadow-md: 0 10px 30px rgba(45, 38, 34, 0.08);
+      --shadow-lg: 0 20px 50px rgba(45, 38, 34, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #181513;
+      --bg-elevated: #231F1C;
+      --bg-soft: #2E2925;
+      --bg-glass: rgba(35, 31, 28, 0.84);
+      --border: #3B342F;
+      --border-strong: #4D443D;
+      --text: #F2ECE4;
+      --text-muted: #B0A499;
+      --text-subtle: #82766C;
+      --accent: #E0866E;
+      --accent-hover: #E89680;
+      --accent-soft: rgba(224, 134, 110, 0.16);
+      --sage: #80AD9A;
+      --sage-soft: rgba(128, 173, 154, 0.16);
+      --honey: #E5AE5C;
+      --honey-soft: rgba(229, 174, 92, 0.16);
+      --lavender: #A99BC7;
+      --lavender-soft: rgba(169, 155, 199, 0.16);
+      --sky: #7BA8C9;
+      --sky-soft: rgba(123, 168, 201, 0.16);
+      --rose: #DA8DA0;
+      --rose-soft: rgba(218, 141, 160, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--accent-soft) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, var(--sage-soft) 0%, transparent 30%),
+        radial-gradient(circle at 50% 95%, var(--lavender-soft) 0%, transparent 36%);
+      background-attachment: fixed;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--honey));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 19px;
+      box-shadow: 0 4px 12px rgba(212, 117, 91, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Navigation tabs */
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px;
+      background: var(--bg-soft);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tab .tab-dot {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .tool-panel {
+      display: none;
+      animation: panelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tool-panel.active {
+      display: block;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(212, 117, 91, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(107, 144, 128, 0.26);
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.81rem;
+      border-radius: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-badge strong {
+      color: var(--text);
+    }
+
+    /* ================= 1. TIMER ================= */
+    .timer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .timer-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-canvas-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .timer-canvas-wrap.flipped {
+      transform: rotate(180deg);
+    }
+
+    #timerCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .timer-done-banner {
+      position: absolute;
+      inset: auto 16px 14px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    .timer-done-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timer-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timer-readout-box {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .timer-digits {
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    .timer-status-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--honey));
+      transition: width 0.25s linear;
+    }
+
+    .progress-fill.water {
+      background: linear-gradient(90deg, var(--sky), var(--sage));
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .custom-time-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .custom-time-row .input {
+      width: 130px;
+    }
+
+    .timer-action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ================= 2. BUBBLE WRAP ================= */
+    .bubble-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bubble-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .combo-banner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      transition: transform 0.18s ease, opacity 0.25s ease;
+    }
+
+    .combo-banner.pop-anim {
+      animation: comboBump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes comboBump {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .bubble-sheet {
+      background: linear-gradient(145deg, rgba(255,255,255,0.6), rgba(235, 228, 218, 0.55));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      box-shadow: inset 0 2px 10px rgba(45, 38, 34, 0.06);
+      touch-action: none;
+      user-select: none;
+    }
+
+    [data-theme="dark"] .bubble-sheet {
+      background: linear-gradient(145deg, rgba(55, 49, 44, 0.65), rgba(30, 26, 23, 0.8));
+    }
+
+    .bubble {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      position: relative;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(244, 238, 230, 0.82) 34%, rgba(215, 203, 190, 0.68) 76%, rgba(190, 176, 162, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 4px 10px rgba(45, 38, 34, 0.14),
+        inset 0 -5px 8px rgba(155, 138, 122, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      transition: transform 0.12s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      display: grid;
+      place-items: center;
+    }
+
+    [data-theme="dark"] .bubble {
+      background: radial-gradient(circle at 32% 28%, rgba(255, 248, 240, 0.5) 0%, rgba(130, 118, 108, 0.42) 38%, rgba(72, 64, 58, 0.65) 80%, rgba(48, 42, 38, 0.8) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25);
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      top: 18%;
+      left: 22%;
+      width: 26%;
+      height: 18%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      transform: rotate(-30deg);
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .bubble::after {
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    .bubble:hover:not(.popped) {
+      transform: scale(1.06);
+    }
+
+    .bubble:active:not(.popped) {
+      transform: scale(0.92);
+    }
+
+    .bubble.popped {
+      background: radial-gradient(circle at 50% 50%, rgba(185, 174, 163, 0.22) 0%, rgba(165, 154, 142, 0.35) 68%, rgba(130, 118, 108, 0.28) 100%);
+      border: 1px dashed var(--border-strong);
+      box-shadow: inset 0 2px 6px rgba(45, 38, 34, 0.12);
+      transform: scale(0.91);
+      cursor: default;
+    }
+
+    .bubble.popped::after {
+      opacity: 0;
+    }
+
+    .bubble.pop-burst {
+      animation: bubbleBurst 0.28s ease-out;
+    }
+
+    .bubble.refill-in {
+      animation: bubbleRefill 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+
+    @keyframes bubbleBurst {
+      0% { transform: scale(1.16); opacity: 1; }
+      60% { transform: scale(0.84); opacity: 0.7; }
+      100% { transform: scale(0.91); opacity: 1; }
+    }
+
+    @keyframes bubbleRefill {
+      from { transform: scale(0.3); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ================= 3. WORRY SHREDDER ================= */
+    .shredder-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .paper-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .worry-textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.65;
+      background: var(--bg-elevated);
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .shred-stage {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #shredCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .shred-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .shred-placeholder .big-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .comfort-card {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--sage-soft);
+      border: 1px solid rgba(107, 144, 128, 0.25);
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: panelIn 0.35s ease;
+    }
+
+    .comfort-card .comfort-icon {
+      font-size: 1.4rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .comfort-card .comfort-msg {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .comfort-card .comfort-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ================= 4. ROULETTE ================= */
+    .roulette-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .wheel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .wheel-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--accent);
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(45, 38, 34, 0.22));
+      transform-origin: 50% 2px;
+      transition: transform 0.08s ease;
+    }
+
+    .wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-18deg);
+    }
+
+    #rouletteCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wheel-center-btn {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 4px solid var(--accent);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-md);
+      z-index: 4;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .wheel-center-btn:hover:not(:disabled) {
+      transform: scale(1.07);
+      background: var(--accent-soft);
+    }
+
+    .wheel-center-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .winner-banner {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-soft), var(--honey-soft));
+      border: 1px solid rgba(212, 117, 91, 0.3);
+      text-align: center;
+      display: none;
+      animation: comboBump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .winner-banner.show {
+      display: block;
+    }
+
+    .winner-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .winner-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 4px 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-manager {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .add-menu-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .menu-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .menu-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      animation: panelIn 0.2s ease;
+    }
+
+    .menu-chip button {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .menu-chip button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ================= 5. D-DAY WIDGETS ================= */
+    .dday-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .dday-card {
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .dday-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dday-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--card-accent, var(--accent));
+    }
+
+    .dday-card.theme-terracotta { --card-accent: #D4755B; --card-tint: var(--accent-soft); }
+    .dday-card.theme-sage { --card-accent: #6B9080; --card-tint: var(--sage-soft); }
+    .dday-card.theme-honey { --card-accent: #D99B43; --card-tint: var(--honey-soft); }
+    .dday-card.theme-lavender { --card-accent: #8B7EA8; --card-tint: var(--lavender-soft); }
+    .dday-card.theme-sky { --card-accent: #5E8CAD; --card-tint: var(--sky-soft); }
+    .dday-card.theme-rose { --card-accent: #C9768A; --card-tint: var(--rose-soft); }
+
+    .dday-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dday-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--card-tint, var(--accent-soft));
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .dday-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dday-icon-action {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .dday-icon-action:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .dday-icon-action.pinned {
+      color: var(--honey);
+      background: var(--honey-soft);
+    }
+
+    .dday-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .dday-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .dday-count {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--card-accent, var(--accent));
+      line-height: 1.1;
+    }
+
+    .dday-sub-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .dday-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .dday-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--card-accent, var(--accent));
+      transition: width 0.5s ease;
+    }
+
+    .dday-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 16, 14, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: panelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .emoji-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .emoji-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      transition: transform 0.14s, border-color 0.14s, background 0.14s;
+    }
+
+    .emoji-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.08);
+    }
+
+    .color-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s;
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.78rem;
+      padding: 0 16px 32px;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .timer-layout,
+      .shredder-wrap,
+      .roulette-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .timer-stage {
+        min-height: 290px;
+      }
+
+      .timer-canvas-wrap {
+        height: 250px;
+      }
+
+      .timer-action-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .timer-action-row .btn-primary {
+        grid-column: 1 / -1;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .icon-btn .btn-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .bubble-sheet {
+        padding: 12px;
+        gap: 7px;
+      }
+
+      .header-inner {
+        padding: 10px 12px;
+      }
+
+      .nav-wrap {
+        padding: 0 12px 10px;
+      }
+
+      .main {
+        padding: 14px 12px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">☕</div>
+        <div class="brand-text">
+          <div class="brand-title">
+            힐링 &amp; 데일리 미니 툴킷
+            <span class="brand-badge">5-in-1</span>
+          </div>
+          <div class="brand-sub">잠시 쉬어가고 가볍게 정리하는 나만의 작은 도구함</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" title="전체 소리 켜기/끄기" aria-label="전체 소리 켜기/끄기">
+          <span id="soundIcon">🔊</span>
+          <span class="btn-label" id="soundLabel">소리 켜짐</span>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="라이트/다크 모드 전환" aria-label="라이트/다크 모드 전환">
+          <span id="themeIcon">🌙</span>
+          <span class="btn-label" id="themeLabel">다크</span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav-tabs" aria-label="미니 툴킷 메뉴">
+        <button class="nav-tab active" data-tab="timer" type="button"><span class="tab-dot">⏳</span> 모래·물시계</button>
+        <button class="nav-tab" data-tab="bubble" type="button"><span class="tab-dot">🫧</span> 무한 뽁뽁이</button>
+        <button class="nav-tab" data-tab="shredder" type="button"><span class="tab-dot">🌪️</span> 걱정 파쇄기</button>
+        <button class="nav-tab" data-tab="roulette" type="button"><span class="tab-dot">🎡</span> 메뉴 룰렛</button>
+        <button class="nav-tab" data-tab="dday" type="button"><span class="tab-dot">📅</span> 감성 D-Day</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 1. 디지털 모래시계·물시계 -->
+    <section id="panel-timer" class="tool-panel active" aria-label="디지털 모래시계와 물시계">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">⏳ 디지털 모래시계 · 물시계</h1>
+            <p class="card-desc">흐르는 모래와 떨어지는 물방울을 바라보며 집중하거나 잠시 쉬어가세요.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="시계 종류 선택">
+            <button id="modeHourglass" class="seg-btn active" type="button">모래시계</button>
+            <button id="modeWaterclock" class="seg-btn" type="button">물시계</button>
+          </div>
+        </div>
+
+        <div class="timer-layout">
+          <div class="timer-stage">
+            <div id="timerCanvasWrap" class="timer-canvas-wrap">
+              <canvas id="timerCanvas"></canvas>
+            </div>
+            <div id="timerDoneBanner" class="timer-done-banner">✨ 시간이 완료되었어요! 천천히 숨을 한 번 골라보세요.</div>
+          </div>
+
+          <div class="timer-controls-col">
+            <div class="timer-readout-box">
+              <div id="timerDisplay" class="timer-digits tabular">03:00</div>
+              <div id="timerStatus" class="timer-status-text">준비됨 · 시작 버튼을 눌러 흐름을 시작하세요</div>
+              <div class="progress-track">
+                <div id="timerProgressFill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="form-label">시간 프리셋</div>
+              <div class="preset-row">
+                <button class="pill timer-preset" data-sec="60" type="button">1분</button>
+                <button class="pill timer-preset active" data-sec="180" type="button">3분</button>
+                <button class="pill timer-preset" data-sec="300" type="button">5분</button>
+                <button class="pill timer-preset" data-sec="600" type="button">10분</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="form-label">직접 설정 (초 단위)</div>
+              <div class="custom-time-row">
+                <input id="customSecInput" class="input tabular" type="number" min="5" max="3600" value="180" placeholder="예: 90" aria-label="직접 설정할 초" />
+                <button id="applyCustomSecBtn" class="btn btn-secondary btn-sm" type="button">적용</button>
+              </div>
+            </div>
+
+            <div class="timer-action-row">
+              <button id="timerStartBtn" class="btn btn-primary" type="button">▶ 시작</button>
+              <button id="timerResetBtn" class="btn btn-secondary" type="button">↺ 초기화</button>
+              <button id="timerFlipBtn" class="btn btn-sage" type="button">⇅ 뒤집기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 무한 뽁뽁이 터뜨리기 -->
+    <section id="panel-bubble" class="tool-panel" aria-label="무한 뽁뽁이 터뜨리기">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🫧 무한 뽁뽁이 터뜨리기</h2>
+            <p class="card-desc">꾹 누르거나 드래그해서 톡톡! 손맛과 소리로 답답함을 가볍게 풀어보세요.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="판 크기 선택">
+            <button class="seg-btn bubble-size-btn" data-size="small" type="button">작은 판</button>
+            <button class="seg-btn bubble-size-btn active" data-size="medium" type="button">보통 판</button>
+            <button class="seg-btn bubble-size-btn" data-size="large" type="button">큰 판</button>
+          </div>
+        </div>
+
+        <div class="bubble-toolbar">
+          <div class="bubble-stats">
+            <span class="stat-badge">이번 판 <strong id="bubbleSheetCount" class="tabular">0 / 48</strong></span>
+            <span class="stat-badge">누적 <strong id="bubbleTotalCount" class="tabular">0</strong>개</span>
+            <span class="stat-badge">최고 콤보 <strong id="bubbleMaxCombo" class="tabular">0</strong></span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="bubbleMuteBtn" class="btn btn-secondary btn-sm" type="button">🔊 효과음 켜짐</button>
+            <button id="bubbleRefillBtn" class="btn btn-primary btn-sm" type="button">✨ 새 판 리필</button>
+          </div>
+        </div>
+
+        <div id="bubbleComboBanner" class="combo-banner">아무 뽁뽁이나 눌러서 시작해 보세요!</div>
+        <div id="bubbleSheet" class="bubble-sheet" role="group" aria-label="뽁뽁이 시트"></div>
+      </div>
+    </section>
+
+    <!-- 3. 걱정 파쇄기 -->
+    <section id="panel-shredder" class="tool-panel" aria-label="걱정 파쇄기">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🌪️ 걱정 파쇄기</h2>
+            <p class="card-desc">마음에 걸리는 생각을 적고 갈아버리거나 바람에 멀리 날려 보내세요. 기록은 어디에도 저장되지 않아요.</p>
+          </div>
+          <span class="stat-badge">비워낸 걱정 <strong id="shredCount" class="tabular">0</strong>개</span>
+        </div>
+
+        <div class="shredder-wrap">
+          <div class="paper-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label for="worryInput" class="form-label" style="margin:0;">지금 마음에 걸리는 일</label>
+              <span id="worryCharCount" style="font-size:0.78rem; color:var(--text-subtle);" class="tabular">0 / 400</span>
+            </div>
+            <textarea id="worryInput" class="textarea worry-textarea" maxlength="400" placeholder="예: 오늘 했던 말실수가 자꾸 떠올라서 마음이 쓰여요..."></textarea>
+
+            <div class="sample-chips" aria-label="예시 걱정 문구">
+              <button class="pill sample-worry" type="button" data-text="오늘 해야 할 일이 너무 많아서 조금 막막해">일이 너무 많아</button>
+              <button class="pill sample-worry" type="button" data-text="아까 한 말이 신경 쓰이고 괜히 후회된다">말실수가 신경 쓰여</button>
+              <button class="pill sample-worry" type="button" data-text="남들과 비교하며 조급해지는 마음이 자꾸 올라와">괜히 조급해져</button>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="form-label">비우는 방법</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div class="segmented" role="group" aria-label="파쇄 모드 선택">
+                  <button class="seg-btn shred-mode-btn active" data-mode="shred" type="button">✂️ 파쇄기 갈기</button>
+                  <button class="seg-btn shred-mode-btn" data-mode="fly" type="button">✈️ 바람에 날리기</button>
+                </div>
+                <button id="shredSoundBtn" class="btn btn-secondary btn-sm" type="button">🔊 효과음 켜짐</button>
+              </div>
+            </div>
+
+            <button id="shredRunBtn" class="btn btn-primary" style="width:100%; margin-top:16px; padding:13px;" type="button">
+              걱정 비우기
+            </button>
+          </div>
+
+          <div>
+            <div class="shred-stage">
+              <canvas id="shredCanvas"></canvas>
+              <div id="shredPlaceholder" class="shred-placeholder">
+                <div class="big-emoji">🍃</div>
+                <div style="font-weight:700; color:var(--text); margin-bottom:4px;">여기에 적힌 걱정은 안전하게 사라져요</div>
+                <div style="font-size:0.83rem;">왼쪽에 마음을 적어 비우기 버튼을 눌러보세요.</div>
+              </div>
+            </div>
+
+            <div id="comfortCard" class="comfort-card" style="display:none;">
+              <div class="comfort-icon" id="comfortIcon">🌿</div>
+              <div>
+                <div class="comfort-msg" id="comfortMsg"></div>
+                <div class="comfort-sub" id="comfortSub">입력한 글은 흔적 없이 비워졌어요.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 오늘 뭐 먹지 메뉴 룰렛 -->
+    <section id="panel-roulette" class="tool-panel" aria-label="오늘 뭐 먹지 메뉴 룰렛">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🎡 오늘 뭐 먹지 메뉴 룰렛</h2>
+            <p class="card-desc">고민될 땐 룰렛에게 맡겨보세요. 원하는 메뉴를 자유롭게 추가하거나 뺄 수 있어요.</p>
+          </div>
+          <div class="preset-row" role="group" aria-label="식사 시간대 프리셋">
+            <button class="pill roulette-cat active" data-cat="all" type="button">전체</button>
+            <button class="pill roulette-cat" data-cat="lunch" type="button">점심</button>
+            <button class="pill roulette-cat" data-cat="dinner" type="button">저녁</button>
+            <button class="pill roulette-cat" data-cat="midnight" type="button">야식</button>
+            <button class="pill roulette-cat" data-cat="dessert" type="button">디저트</button>
+          </div>
+        </div>
+
+        <div class="roulette-layout">
+          <div class="wheel-area">
+            <div class="wheel-frame">
+              <div id="wheelPointer" class="wheel-pointer" aria-hidden="true"></div>
+              <canvas id="rouletteCanvas"></canvas>
+              <button id="wheelSpinBtn" class="wheel-center-btn" type="button">돌리기</button>
+            </div>
+
+            <div id="winnerBanner" class="winner-banner">
+              <div class="winner-label">오늘의 추천 메뉴는!</div>
+              <div id="winnerName" class="winner-name">김치찌개</div>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <button id="spinAgainBtn" class="btn btn-primary btn-sm" type="button">🎲 다시 돌리기</button>
+                <button id="excludeWinnerBtn" class="btn btn-secondary btn-sm" type="button">이번 목록에서 빼기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-manager">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-weight:700; font-size:0.95rem;">현재 후보 <span id="menuCount" style="color:var(--accent);" class="tabular">0</span>개</div>
+              <button id="resetMenuPresetBtn" class="btn btn-ghost btn-sm" type="button">기본 목록 복원</button>
+            </div>
+
+            <div class="add-menu-row">
+              <input id="newMenuInput" class="input" type="text" maxlength="16" placeholder="직접 메뉴 추가 (예: 순두부찌개)" aria-label="새 메뉴 이름" />
+              <button id="addMenuBtn" class="btn btn-sage btn-sm" type="button">추가</button>
+            </div>
+
+            <div id="menuChips" class="menu-chips"></div>
+
+            <div style="font-size:0.78rem; color:var(--text-subtle);">
+              * 변경한 목록은 이 기기 브라우저에 자동 저장되며, 최소 2개 이상이 있어야 회전할 수 있어요.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 감성 D-Day 위젯 페이지 -->
+    <section id="panel-dday" class="tool-panel" aria-label="감성 D-Day 위젯 페이지">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📅 감성 D-Day 위젯</h2>
+            <p class="card-desc">기다리는 날과 소중한 기념일을 따뜻한 카드로 모아두고 한눈에 확인하세요.</p>
+          </div>
+          <button id="openAddDdayBtn" class="btn btn-primary btn-sm" type="button">＋ 새 D-Day 추가</button>
+        </div>
+
+        <div id="ddayGrid" class="dday-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    모든 설정과 기록은 외부 전송 없이 브라우저 내(localStorage)에만 안전하게 보관됩니다.
+  </footer>
+
+  <!-- D-Day Modal -->
+  <div id="ddayModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ddayModalTitle">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="ddayModalTitle">새 D-Day 추가</span>
+        <button id="closeDdayModalBtn" class="dday-icon-action" type="button" aria-label="닫기">✕</button>
+      </div>
+      <form id="ddayForm">
+        <input id="ddayEditId" type="hidden" />
+        <div class="form-group">
+          <label class="form-label" for="ddayTitleInput">제목</label>
+          <input id="ddayTitleInput" class="input" type="text" maxlength="28" required placeholder="예: 제주도 힐링 여행" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ddayDateInput">목표 날짜</label>
+          <input id="ddayDateInput" class="input" type="date" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ddayStartInput">시작 기준일 (진행 바 계산용 · 선택)</label>
+          <input id="ddayStartInput" class="input" type="date" />
+        </div>
+        <div class="form-group">
+          <span class="form-label">이모지 아이콘</span>
+          <div id="ddayEmojiGrid" class="emoji-grid"></div>
+        </div>
+        <div class="form-group">
+          <span class="form-label">색상 테마</span>
+          <div id="ddayColorRow" class="color-row"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:18px;">
+          <input id="ddayPinInput" type="checkbox" style="width:17px; height:17px; accent-color:var(--accent);" />
+          <label for="ddayPinInput" style="font-size:0.86rem; font-weight:600; cursor:pointer;">상단에 고정하기 (즐겨찾기)</label>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button id="cancelDdayModalBtn" class="btn btn-secondary btn-sm" type="button">취소</button>
+          <button class="btn btn-primary btn-sm" type="submit">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= SAFE STORAGE ================= */
+      const Storage = {
+        get(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw === null ? fallback : JSON.parse(raw);
+          } catch {
+            return fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+          } catch {
+            // ignore quota / sandbox restrictions
+          }
+        }
+      };
+
+      const KEYS = {
+        theme: 'healing_toolkit_theme_v1',
+        sound: 'healing_toolkit_sound_v1',
+        bubbleTotal: 'healing_toolkit_bubble_total_v1',
+        bubbleMaxCombo: 'healing_toolkit_bubble_combo_v1',
+        bubbleSize: 'healing_toolkit_bubble_size_v1',
+        shredCount: 'healing_toolkit_shred_count_v1',
+        rouletteCat: 'healing_toolkit_roulette_cat_v1',
+        rouletteMenus: 'healing_toolkit_roulette_menus_v1',
+        ddays: 'healing_toolkit_ddays_v1'
+      };
+
+      /* ================= TOAST ================= */
+      const toastWrap = document.getElementById('toastWrap');
+      function showToast(message) {
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = message;
+        toastWrap.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 260);
+        }, 2100);
+      }
+
+      /* ================= WEB AUDIO ENGINE ================= */
+      const AudioEngine = {
+        ctx: null,
+        masterMuted: !Storage.get(KEYS.sound, true),
+        ensure() {
+          if (this.masterMuted) return null;
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        playChime() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.16);
+            gain.gain.setValueAtTime(0.0001, now + i * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.16 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 1.8);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.16);
+            osc.stop(now + i * 0.16 + 1.9);
+          });
+        },
+        playPop() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const baseFreq = 260 + Math.random() * 140;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(baseFreq * 1.9, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.45, now + 0.075);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+
+          // Tiny crisp snap
+          const bufferSize = Math.floor(ctx.sampleRate * 0.025);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800 + Math.random() * 900;
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.22, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(ctx.destination);
+          noise.start(now);
+        },
+        playShred() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const duration = 1.65;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const t = i / bufferSize;
+            const stutter = 0.65 + 0.35 * Math.sin(t * Math.PI * 52);
+            const env = t < 0.08 ? t / 0.08 : (t > 0.78 ? (1 - t) / 0.22 : 1);
+            data[i] = (Math.random() * 2 - 1) * stutter * env;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.linearRampToValueAtTime(1650, now + duration);
+          filter.Q.value = 1.4;
+          const gain = ctx.createGain();
+          gain.gain.value = 0.14;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(now);
+        },
+        playWhoosh() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const duration = 1.45;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const t = i / bufferSize;
+            data[i] = (Math.random() * 2 - 1) * Math.sin(t * Math.PI);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(280, now);
+          filter.frequency.exponentialRampToValueAtTime(1600, now + duration * 0.45);
+          filter.frequency.exponentialRampToValueAtTime(260, now + duration);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(now);
+        },
+        playTick() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.032);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        },
+        playWin() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.09 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.5);
+          });
+        }
+      };
+
+      /* ================= THEME & GLOBAL SOUND ================= */
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeLabel.textContent = isDark ? '라이트' : '다크';
+        Storage.set(KEYS.theme, theme);
+        // Redraw canvases for updated palette
+        requestAnimationFrame(() => {
+          drawTimer();
+          drawWheel();
+        });
+      }
+
+      const savedTheme = Storage.get(KEYS.theme, null);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      function updateSoundUI() {
+        const muted = AudioEngine.masterMuted;
+        soundIcon.textContent = muted ? '🔇' : '🔊';
+        soundLabel.textContent = muted ? '소리 꺼짐' : '소리 켜짐';
+      }
+      updateSoundUI();
+
+      soundToggleBtn.addEventListener('click', () => {
+        AudioEngine.masterMuted = !AudioEngine.masterMuted;
+        Storage.set(KEYS.sound, !AudioEngine.masterMuted);
+        updateSoundUI();
+        showToast(AudioEngine.masterMuted ? '전체 소리를 껐어요' : '전체 소리를 켰어요');
+      });
+
+      /* ================= TAB NAVIGATION ================= */
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const toolPanels = document.querySelectorAll('.tool-panel');
+      let activeTab = 'timer';
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          activeTab = target;
+          navTabs.forEach((t) => t.classList.toggle('active', t === btn));
+          toolPanels.forEach((p) => p.classList.toggle('active', p.id === `panel-${target}`));
+          requestAnimationFrame(() => {
+            resizeTimerCanvas();
+            resizeShredCanvas();
+            resizeWheelCanvas();
+          });
+        });
+      });
+
+      /* ================= HELPER: DPI CANVAS ================= */
+      function setupHiDPI(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(10, Math.floor(rect.width));
+        const h = Math.max(10, Math.floor(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      /* =======================================================
+         1. 디지털 모래시계·물시계
+         ======================================================= */
+      const timerCanvas = document.getElementById('timerCanvas');
+      const timerCanvasWrap = document.getElementById('timerCanvasWrap');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerStatus = document.getElementById('timerStatus');
+      const timerProgressFill = document.getElementById('timerProgressFill');
+      const timerDoneBanner = document.getElementById('timerDoneBanner');
+      const timerStartBtn = document.getElementById('timerStartBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+      const timerFlipBtn = document.getElementById('timerFlipBtn');
+      const modeHourglass = document.getElementById('modeHourglass');
+      const modeWaterclock = document.getElementById('modeWaterclock');
+      const customSecInput = document.getElementById('customSecInput');
+      const applyCustomSecBtn = document.getElementById('applyCustomSecBtn');
+      const timerPresetBtns = document.querySelectorAll('.timer-preset');
+
+      let timerMode = 'hourglass'; // 'hourglass' | 'water'
+      let totalSeconds = 180;
+      let remainingSeconds = 180;
+      let timerRunning = false;
+      let lastTimerTs = null;
+      let timerFlipDeg = 0;
+      let sandParticles = [];
+      let waterDrops = [];
+      let waterRipples = [];
+      let timerPhase = 0;
+
+      function resizeTimerCanvas() {
+        setupHiDPI(timerCanvas);
+        drawTimer();
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function updateTimerReadout() {
+        timerDisplay.textContent = formatMMSS(remainingSeconds);
+        const progress = totalSeconds > 0 ? Math.min(1, Math.max(0, 1 - remainingSeconds / totalSeconds)) : 0;
+        timerProgressFill.style.width = `${(progress * 100).toFixed(1)}%`;
+        timerProgressFill.classList.toggle('water', timerMode === 'water');
+        timerStartBtn.textContent = timerRunning ? '⏸ 일시정지' : (remainingSeconds <= 0 ? '↺ 다시 시작' : '▶ 시작');
+      }
+
+      function setTimerDuration(sec) {
+        const clamped = Math.max(5, Math.min(3600, Math.floor(sec) || 180));
+        totalSeconds = clamped;
+        remainingSeconds = clamped;
+        timerRunning = false;
+        lastTimerTs = null;
+        sandParticles = [];
+        waterDrops = [];
+        waterRipples = [];
+        timerDoneBanner.classList.remove('show');
+        timerStatus.textContent = '준비됨 · 시작 버튼을 눌러 흐름을 시작하세요';
+        customSecInput.value = clamped;
+        timerPresetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.sec) === clamped));
+        updateTimerReadout();
+        drawTimer();
+      }
+
+      modeHourglass.addEventListener('click', () => {
+        timerMode = 'hourglass';
+        modeHourglass.classList.add('active');
+        modeWaterclock.classList.remove('active');
+        updateTimerReadout();
+        drawTimer();
+      });
+
+      modeWaterclock.addEventListener('click', () => {
+        timerMode = 'water';
+        modeWaterclock.classList.add('active');
+        modeHourglass.classList.remove('active');
+        updateTimerReadout();
+        drawTimer();
+      });
+
+      timerPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setTimerDuration(Number(btn.dataset.sec)));
+      });
+
+      applyCustomSecBtn.addEventListener('click', () => {
+        const val = Number(customSecInput.value);
+        if (!Number.isFinite(val) || val < 5) {
+          showToast('5초 이상 3600초 이하로 입력해 주세요');
+          return;
+        }
+        setTimerDuration(val);
+        showToast(`${formatMMSS(Math.min(3600, Math.floor(val)))}로 설정했어요`);
+      });
+
+      timerStartBtn.addEventListener('click', () => {
+        if (remainingSeconds <= 0) {
+          remainingSeconds = totalSeconds;
+          timerDoneBanner.classList.remove('show');
+        }
+        timerRunning = !timerRunning;
+        lastTimerTs = performance.now();
+        timerStatus.textContent = timerRunning
+          ? (timerMode === 'hourglass' ? '모래가 천천히 흐르고 있어요…' : '맑은 물방울이 차오르고 있어요…')
+          : '잠시 멈춤 · 언제든 다시 이어서 진행할 수 있어요';
+        updateTimerReadout();
+      });
+
+      timerResetBtn.addEventListener('click', () => {
+        remainingSeconds = totalSeconds;
+        timerRunning = false;
+        lastTimerTs = null;
+        sandParticles = [];
+        waterDrops = [];
+        waterRipples = [];
+        timerDoneBanner.classList.remove('show');
+        timerStatus.textContent = '초기화되었어요';
+        updateTimerReadout();
+        drawTimer();
+      });
+
+      timerFlipBtn.addEventListener('click', () => {
+        timerFlipDeg += 180;
+        timerCanvasWrap.style.transform = `rotate(${timerFlipDeg}deg)`;
+        const elapsed = totalSeconds - remainingSeconds;
+        if (elapsed > 0.5 && remainingSeconds > 0.5) {
+          remainingSeconds = elapsed;
+        } else {
+          remainingSeconds = totalSeconds;
+        }
+        timerDoneBanner.classList.remove('show');
+        sandParticles = [];
+        waterDrops = [];
+        updateTimerReadout();
+        showToast('시계를 뒤집었어요');
+        setTimeout(() => {
+          timerCanvasWrap.style.transition = 'none';
+          timerFlipDeg = 0;
+          timerCanvasWrap.style.transform = 'rotate(0deg)';
+          requestAnimationFrame(() => {
+            timerCanvasWrap.style.transition = 'transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            drawTimer();
+          });
+        }, 680);
+      });
+
+      function drawTimer() {
+        const { ctx, w, h } = setupHiDPI(timerCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const progress = totalSeconds > 0 ? Math.min(1, Math.max(0, 1 - remainingSeconds / totalSeconds)) : 0;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        if (timerMode === 'hourglass') {
+          drawHourglass(ctx, w, h, progress, isDark);
+        } else {
+          drawWaterClock(ctx, w, h, progress, isDark);
+        }
+      }
+
+      function drawHourglass(ctx, w, h, progress, isDark) {
+        const cx = w / 2;
+        const topY = 34;
+        const botY = h - 34;
+        const midY = (topY + botY) / 2;
+        const halfW = Math.min(w * 0.34, 84);
+
+        const glassPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW, topY);
+          ctx.lineTo(cx + halfW, topY);
+          ctx.bezierCurveTo(cx + halfW, midY - 26, cx + 14, midY - 20, cx + 6, midY);
+          ctx.bezierCurveTo(cx + 14, midY + 20, cx + halfW, midY + 26, cx + halfW, botY);
+          ctx.lineTo(cx - halfW, botY);
+          ctx.bezierCurveTo(cx - halfW, midY + 26, cx - 14, midY + 20, cx - 6, midY);
+          ctx.bezierCurveTo(cx - 14, midY - 20, cx - halfW, midY - 26, cx - halfW, topY);
+          ctx.closePath();
+        };
+
+        // Glass background
+        glassPath();
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.72)';
+        ctx.fill();
+
+        // Clip sand inside glass
+        ctx.save();
+        glassPath();
+        ctx.clip();
+
+        const sandColor = isDark ? '#E3B06B' : '#D99B43';
+        const sandDark = isDark ? '#C58D43' : '#BD7F2D';
+
+        // Top sand
+        const remain = 1 - progress;
+        const topSandH = (midY - topY - 10) * Math.pow(remain, 0.72);
+        if (remain > 0.005) {
+          const surfaceY = midY - topSandH;
+          const grad = ctx.createLinearGradient(0, surfaceY, 0, midY);
+          grad.addColorStop(0, sandColor);
+          grad.addColorStop(1, sandDark);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW - 4, surfaceY);
+          ctx.quadraticCurveTo(cx, surfaceY + (progress > 0.02 ? 7 : 0), cx + halfW + 4, surfaceY);
+          ctx.lineTo(cx + halfW + 4, midY + 2);
+          ctx.lineTo(cx - halfW - 4, midY + 2);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Falling sand stream & grains
+        if (timerRunning && remain > 0.004) {
+          ctx.strokeStyle = sandColor;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(cx, midY);
+          ctx.lineTo(cx, botY - (botY - midY - 16) * Math.pow(progress, 0.75) + 4);
+          ctx.stroke();
+
+          sandParticles.forEach((p) => {
+            ctx.fillStyle = p.c;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Bottom sand mound
+        const botMaxH = botY - midY - 18;
+        const botSandH = botMaxH * Math.pow(progress, 0.74);
+        if (progress > 0.005) {
+          const peakY = botY - botSandH;
+          const gradB = ctx.createLinearGradient(0, peakY, 0, botY);
+          gradB.addColorStop(0, sandColor);
+          gradB.addColorStop(1, sandDark);
+          ctx.fillStyle = gradB;
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW - 4, botY + 2);
+          ctx.lineTo(cx - halfW - 4, botY - botSandH * 0.48);
+          ctx.quadraticCurveTo(cx, peakY - 10 * Math.sin(progress * Math.PI), cx + halfW + 4, botY - botSandH * 0.48);
+          ctx.lineTo(cx + halfW + 4, botY + 2);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Glass outline
+        glassPath();
+        ctx.strokeStyle = isDark ? 'rgba(242,236,228,0.38)' : 'rgba(120,109,99,0.42)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Glass highlight
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW + 14, topY + 18);
+        ctx.quadraticCurveTo(cx - halfW + 18, midY - 52, cx - 22, midY - 26);
+        ctx.stroke();
+
+        // Wooden caps
+        const capW = halfW * 2 + 22;
+        const capH = 14;
+        const capGrad = ctx.createLinearGradient(cx - capW / 2, 0, cx + capW / 2, 0);
+        capGrad.addColorStop(0, isDark ? '#6D5443' : '#9B7558');
+        capGrad.addColorStop(0.5, isDark ? '#8C6E58' : '#BC9577');
+        capGrad.addColorStop(1, isDark ? '#5C4637' : '#856248');
+
+        [topY - capH + 2, botY - 2].forEach((y) => {
+          ctx.fillStyle = capGrad;
+          roundRect(ctx, cx - capW / 2, y, capW, capH, 7);
+          ctx.fill();
+        });
+      }
+
+      function drawWaterClock(ctx, w, h, progress, isDark) {
+        const cx = w / 2;
+        const vesselW = Math.min(w * 0.56, 152);
+        const topY = 90;
+        const botY = h - 34;
+        const vesselH = botY - topY;
+        const spoutY = 58;
+
+        // Upper drip dispenser
+        const dripGrad = ctx.createLinearGradient(cx - 28, 0, cx + 28, 0);
+        dripGrad.addColorStop(0, isDark ? '#4F6D7A' : '#7CA3B8');
+        dripGrad.addColorStop(1, isDark ? '#3B535E' : '#5E8CAD');
+        ctx.fillStyle = dripGrad;
+        roundRect(ctx, cx - 34, 18, 68, 28, 12);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(cx - 10, 44);
+        ctx.lineTo(cx + 10, 44);
+        ctx.lineTo(cx + 4, spoutY);
+        ctx.lineTo(cx - 4, spoutY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Falling water drops
+        const waterSurfaceY = botY - vesselH * progress;
+        waterDrops.forEach((d) => {
+          ctx.fillStyle = isDark ? 'rgba(130, 194, 214, 0.92)' : 'rgba(94, 140, 173, 0.85)';
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y - d.r * 1.6);
+          ctx.quadraticCurveTo(d.x + d.r, d.y, d.x, d.y + d.r);
+          ctx.quadraticCurveTo(d.x - d.r, d.y, d.x, d.y - d.r * 1.6);
+          ctx.fill();
+        });
+
+        // Glass jar
+        const jarPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(cx - vesselW / 2, topY + 12);
+          ctx.lineTo(cx - vesselW / 2, botY - 26);
+          ctx.quadraticCurveTo(cx - vesselW / 2, botY, cx - vesselW / 2 + 26, botY);
+          ctx.lineTo(cx + vesselW / 2 - 26, botY);
+          ctx.quadraticCurveTo(cx + vesselW / 2, botY, cx + vesselW / 2, botY - 26);
+          ctx.lineTo(cx + vesselW / 2, topY + 12);
+          ctx.closePath();
+        };
+
+        jarPath();
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.72)';
+        ctx.fill();
+
+        // Water inside
+        if (progress > 0.004) {
+          ctx.save();
+          jarPath();
+          ctx.clip();
+
+          const wg = ctx.createLinearGradient(0, waterSurfaceY, 0, botY);
+          wg.addColorStop(0, isDark ? 'rgba(123, 191, 212, 0.78)' : 'rgba(116, 174, 199, 0.76)');
+          wg.addColorStop(1, isDark ? 'rgba(78, 134, 136, 0.9)' : 'rgba(94, 140, 173, 0.88)');
+          ctx.fillStyle = wg;
+
+          ctx.beginPath();
+          const amp = timerRunning ? 4.5 : 1.5;
+          ctx.moveTo(cx - vesselW / 2 - 6, botY + 4);
+          for (let x = -vesselW / 2 - 6; x <= vesselW / 2 + 6; x += 6) {
+            const wy = waterSurfaceY + Math.sin(x * 0.055 + timerPhase * 3.2) * amp;
+            ctx.lineTo(cx + x, wy);
+          }
+          ctx.lineTo(cx + vesselW / 2 + 6, botY + 4);
+          ctx.closePath();
+          ctx.fill();
+
+          // Ripples
+          waterRipples.forEach((rp) => {
+            ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.ellipse(cx, waterSurfaceY + 2, rp.rx, rp.rx * 0.24, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // Measurement ticks
+        ctx.strokeStyle = isDark ? 'rgba(242,236,228,0.22)' : 'rgba(90,82,74,0.22)';
+        ctx.lineWidth = 1.5;
+        for (let i = 1; i <= 4; i++) {
+          const ty = botY - (vesselH * i) / 5;
+          ctx.beginPath();
+          ctx.moveTo(cx + vesselW / 2 - 18, ty);
+          ctx.lineTo(cx + vesselW / 2 - 6, ty);
+          ctx.stroke();
+        }
+
+        // Jar outline & rim
+        jarPath();
+        ctx.strokeStyle = isDark ? 'rgba(242,236,228,0.38)' : 'rgba(120,109,99,0.4)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? 'rgba(242,236,228,0.25)' : 'rgba(255,255,255,0.9)';
+        roundRect(ctx, cx - vesselW / 2 - 8, topY + 6, vesselW + 16, 10, 5);
+        ctx.fill();
+        ctx.strokeStyle = isDark ? 'rgba(242,236,228,0.38)' : 'rgba(120,109,99,0.38)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      let dropSpawnAccum = 0;
+      function timerTick(now) {
+        timerPhase += 0.025;
+        if (timerRunning) {
+          const dt = Math.min(0.1, (now - (lastTimerTs || now)) / 1000);
+          lastTimerTs = now;
+          remainingSeconds = Math.max(0, remainingSeconds - dt);
+
+          const rect = timerCanvas.getBoundingClientRect();
+          const w = rect.width || 260;
+          const h = rect.height || 300;
+          const cx = w / 2;
+          const progress = totalSeconds > 0 ? Math.min(1, 1 - remainingSeconds / totalSeconds) : 0;
+
+          if (timerMode === 'hourglass') {
+            if (Math.random() < 0.7) {
+              sandParticles.push({
+                x: cx + (Math.random() - 0.5) * 4,
+                y: h / 2 + 2,
+                vy: 90 + Math.random() * 80,
+                r: 1.4 + Math.random() * 1.1,
+                c: Math.random() < 0.5 ? '#E3B06B' : '#C98F3E'
+              });
+            }
+            const botY = h - 34;
+            const limitY = botY - (botY - h / 2 - 18) * Math.pow(progress, 0.74);
+            sandParticles.forEach((p) => { p.y += p.vy * dt; });
+            sandParticles = sandParticles.filter((p) => p.y < limitY);
+          } else {
+            dropSpawnAccum += dt;
+            if (dropSpawnAccum > 0.48) {
+              dropSpawnAccum = 0;
+              waterDrops.push({ x: cx, y: 60, vy: 110, r: 4.5 });
+            }
+            const topY = 90;
+            const botY = h - 34;
+            const surfY = botY - (botY - topY) * progress;
+            waterDrops.forEach((d) => {
+              d.vy += 280 * dt;
+              d.y += d.vy * dt;
+            });
+            const remainingDrops = [];
+            waterDrops.forEach((d) => {
+              if (d.y >= surfY) {
+                waterRipples.push({ rx: 4, alpha: 0.7 });
+              } else {
+                remainingDrops.push(d);
+              }
+            });
+            waterDrops = remainingDrops;
+          }
+
+          if (remainingSeconds <= 0) {
+            timerRunning = false;
+            lastTimerTs = null;
+            timerDoneBanner.classList.add('show');
+            timerStatus.textContent = '완료되었어요 · 수고했어요!';
+            AudioEngine.playChime();
+            showToast('⏳ 타이머가 완료되었어요!');
+          }
+          updateTimerReadout();
+        }
+
+        waterRipples.forEach((rp) => {
+          rp.rx += 0.9;
+          rp.alpha -= 0.018;
+        });
+        waterRipples = waterRipples.filter((rp) => rp.alpha > 0.02);
+
+        if (activeTab === 'timer') drawTimer();
+        requestAnimationFrame(timerTick);
+      }
+
+      /* =======================================================
+         2. 무한 뽁뽁이 터뜨리기
+         ======================================================= */
+      const bubbleSheet = document.getElementById('bubbleSheet');
+      const bubbleSheetCount = document.getElementById('bubbleSheetCount');
+      const bubbleTotalCount = document.getElementById('bubbleTotalCount');
+      const bubbleMaxCombo = document.getElementById('bubbleMaxCombo');
+      const bubbleComboBanner = document.getElementById('bubbleComboBanner');
+      const bubbleMuteBtn = document.getElementById('bubbleMuteBtn');
+      const bubbleRefillBtn = document.getElementById('bubbleRefillBtn');
+      const bubbleSizeBtns = document.querySelectorAll('.bubble-size-btn');
+
+      const BUBBLE_SIZES = {
+        small: { cols: 6, rows: 4 },
+        medium: { cols: 8, rows: 6 },
+        large: { cols: 10, rows: 7 }
+      };
+
+      let bubbleSize = Storage.get(KEYS.bubbleSize, 'medium');
+      if (!BUBBLE_SIZES[bubbleSize]) bubbleSize = 'medium';
+      let bubbleTotal = Storage.get(KEYS.bubbleTotal, 0);
+      let bubbleMaxComboVal = Storage.get(KEYS.bubbleMaxCombo, 0);
+      let bubblePoppedInSheet = 0;
+      let bubbleMuted = false;
+      let currentCombo = 0;
+      let lastPopTime = 0;
+      let comboResetTimer = null;
+      let isPointerDown = false;
+
+      const COMBO_MESSAGES = [
+        { min: 2, text: '톡톡! 경쾌한 시작이에요' },
+        { min: 5, text: '오! 리듬 타기 시작했어요' },
+        { min: 10, text: '손맛 최고! 스트레스가 풀려요' },
+        { min: 18, text: '폭풍 터뜨리기 모드 돌입!' },
+        { min: 30, text: '전설의 뽁뽁이 마스터 등장!' }
+      ];
+
+      function updateBubbleStats() {
+        const cfg = BUBBLE_SIZES[bubbleSize];
+        const cap = cfg.cols * cfg.rows;
+        bubbleSheetCount.textContent = `${bubblePoppedInSheet} / ${cap}`;
+        bubbleTotalCount.textContent = bubbleTotal.toLocaleString('ko-KR');
+        bubbleMaxCombo.textContent = bubbleMaxComboVal.toLocaleString('ko-KR');
+      }
+
+      function triggerComboMessage() {
+        const now = Date.now();
+        if (now - lastPopTime < 800) {
+          currentCombo += 1;
+        } else {
+          currentCombo = 1;
+        }
+        lastPopTime = now;
+        if (currentCombo > bubbleMaxComboVal) {
+          bubbleMaxComboVal = currentCombo;
+          Storage.set(KEYS.bubbleMaxCombo, bubbleMaxComboVal);
+        }
+
+        let msg = `${currentCombo}개째 톡!`;
+        for (const item of COMBO_MESSAGES) {
+          if (currentCombo >= item.min) msg = `${currentCombo} 콤보! ${item.text}`;
+        }
+        bubbleComboBanner.textContent = msg;
+        bubbleComboBanner.classList.remove('pop-anim');
+        void bubbleComboBanner.offsetWidth;
+        bubbleComboBanner.classList.add('pop-anim');
+
+        clearTimeout(comboResetTimer);
+        comboResetTimer = setTimeout(() => {
+          currentCombo = 0;
+          if (bubblePoppedInSheet < BUBBLE_SIZES[bubbleSize].cols * BUBBLE_SIZES[bubbleSize].rows) {
+            bubbleComboBanner.textContent = '마음 내킬 때 또 톡톡 눌러보세요';
+          }
+        }, 1600);
+      }
+
+      function popBubble(el) {
+        if (!el || el.classList.contains('popped')) return;
+        el.classList.add('popped', 'pop-burst');
+        bubblePoppedInSheet += 1;
+        bubbleTotal += 1;
+        Storage.set(KEYS.bubbleTotal, bubbleTotal);
+        if (!bubbleMuted) AudioEngine.playPop();
+        triggerComboMessage();
+        updateBubbleStats();
+
+        const cap = BUBBLE_SIZES[bubbleSize].cols * BUBBLE_SIZES[bubbleSize].rows;
+        if (bubblePoppedInSheet === cap) {
+          bubbleComboBanner.textContent = '🎉 한 판을 전부 터뜨렸어요! 새 판을 리필해 볼까요?';
+          AudioEngine.playChime();
+          showToast('한 판 클리어! 시원하네요');
+        }
+      }
+
+      function renderBubbleSheet(withAnim = false) {
+        const cfg = BUBBLE_SIZES[bubbleSize];
+        const total = cfg.cols * cfg.rows;
+        bubblePoppedInSheet = 0;
+        bubbleSheet.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+        bubbleSheet.innerHTML = '';
+
+        for (let i = 0; i < total; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bubble' + (withAnim ? ' refill-in' : '');
+          btn.setAttribute('aria-label', `${i + 1}번 뽁뽁이`);
+          if (withAnim) {
+            btn.style.animationDelay = `${Math.min(i * 10, 320)}ms`;
+          }
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            isPointerDown = true;
+            popBubble(btn);
+          });
+          btn.addEventListener('pointerenter', () => {
+            if (isPointerDown) popBubble(btn);
+          });
+          bubbleSheet.appendChild(btn);
+        }
+
+        bubbleSizeBtns.forEach((b) => b.classList.toggle('active', b.dataset.size === bubbleSize));
+        updateBubbleStats();
+      }
+
+      window.addEventListener('pointerup', () => { isPointerDown = false; });
+      window.addEventListener('pointercancel', () => { isPointerDown = false; });
+
+      bubbleSizeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bubbleSize = btn.dataset.size;
+          Storage.set(KEYS.bubbleSize, bubbleSize);
+          renderBubbleSheet(true);
+        });
+      });
+
+      bubbleMuteBtn.addEventListener('click', () => {
+        bubbleMuted = !bubbleMuted;
+        bubbleMuteBtn.textContent = bubbleMuted ? '🔇 효과음 꺼짐' : '🔊 효과음 켜짐';
+      });
+
+      bubbleRefillBtn.addEventListener('click', () => {
+        renderBubbleSheet(true);
+        bubbleComboBanner.textContent = '새 뽁뽁이 판이 준비되었어요! 마음껏 터뜨려 보세요';
+        showToast('새 판으로 리필했어요');
+      });
+
+      renderBubbleSheet(false);
+
+      /* =======================================================
+         3. 걱정 파쇄기
+         ======================================================= */
+      const worryInput = document.getElementById('worryInput');
+      const worryCharCount = document.getElementById('worryCharCount');
+      const shredCanvas = document.getElementById('shredCanvas');
+      const shredPlaceholder = document.getElementById('shredPlaceholder');
+      const shredRunBtn = document.getElementById('shredRunBtn');
+      const shredModeBtns = document.querySelectorAll('.shred-mode-btn');
+      const shredSoundBtn = document.getElementById('shredSoundBtn');
+      const shredCountEl = document.getElementById('shredCount');
+      const comfortCard = document.getElementById('comfortCard');
+      const comfortIcon = document.getElementById('comfortIcon');
+      const comfortMsg = document.getElementById('comfortMsg');
+      const comfortSub = document.getElementById('comfortSub');
+      const sampleWorryBtns = document.querySelectorAll('.sample-worry');
+
+      let shredMode = 'shred';
+      let shredSoundOn = true;
+      let shredCount = Storage.get(KEYS.shredCount, 0);
+      let shredAnimId = null;
+      shredCountEl.textContent = shredCount.toLocaleString('ko-KR');
+
+      const COMFORT_MESSAGES = [
+        { icon: '🌿', text: '오늘도 여기까지 오느라 충분히 애썼어요. 잠시 숨을 깊게 내쉬어 보세요.' },
+        { icon: '☁️', text: '무거운 생각은 종이처럼 가볍게 날려 보내고, 지금 이 순간의 편안함만 남겨두어요.' },
+        { icon: '🍵', text: '따뜻한 차 한 모금 마실 여유가 필요할 때예요. 잘하고 있어요.' },
+        { icon: '🌤️', text: '지나간 걱정은 여기 두고, 내일은 조금 더 가벼운 마음으로 시작해도 괜찮아요.' },
+        { icon: '🕊️', text: '모든 걸 완벽하게 해내지 않아도 괜찮아요. 당신의 속도면 충분합니다.' },
+        { icon: '🌙', text: '오늘 밤에는 이 걱정을 떠올리지 않아도 돼요. 편히 쉬어도 좋은 하루였어요.' },
+        { icon: '✨', text: '마음이 복잡할 땐 잠시 비워두는 것도 용기예요. 한결 홀가분해졌죠?' },
+        { icon: '🌼', text: '작은 실수는 지나가는 구름 같아요. 금세 맑은 하늘이 다시 펼쳐질 거예요.' },
+        { icon: '🫧', text: '걱정은 사라졌고, 이제 당신에게 남은 건 차분한 지금뿐이에요.' },
+        { icon: '🤍', text: '누구보다 스스로에게 다정해져도 되는 날이에요. 토닥토닥.' }
+      ];
+
+      function resizeShredCanvas() {
+        setupHiDPI(shredCanvas);
+      }
+
+      worryInput.addEventListener('input', () => {
+        worryCharCount.textContent = `${worryInput.value.length} / 400`;
+      });
+
+      sampleWorryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          worryInput.value = btn.dataset.text;
+          worryCharCount.textContent = `${worryInput.value.length} / 400`;
+          worryInput.focus();
+        });
+      });
+
+      shredModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          shredMode = btn.dataset.mode;
+          shredModeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      shredSoundBtn.addEventListener('click', () => {
+        shredSoundOn = !shredSoundOn;
+        shredSoundBtn.textContent = shredSoundOn ? '🔊 효과음 켜짐' : '🔇 효과음 꺼짐';
+      });
+
+      shredRunBtn.addEventListener('click', () => {
+        const text = worryInput.value.trim();
+        if (!text) {
+          showToast('비워낼 걱정을 한 줄이라도 적어주세요');
+          worryInput.focus();
+          return;
+        }
+        shredRunBtn.disabled = true;
+        shredPlaceholder.style.opacity = '0';
+        comfortCard.style.display = 'none';
+
+        // Immediately clear input so user feels relief
+        worryInput.value = '';
+        worryCharCount.textContent = '0 / 400';
+
+        if (shredSoundOn) {
+          if (shredMode === 'shred') AudioEngine.playShred();
+          else AudioEngine.playWhoosh();
+        }
+
+        const finish = () => {
+          shredCount += 1;
+          Storage.set(KEYS.shredCount, shredCount);
+          shredCountEl.textContent = shredCount.toLocaleString('ko-KR');
+
+          const pick = COMFORT_MESSAGES[Math.floor(Math.random() * COMFORT_MESSAGES.length)];
+          comfortIcon.textContent = pick.icon;
+          comfortMsg.textContent = pick.text;
+          comfortSub.textContent = `지금까지 총 ${shredCount.toLocaleString('ko-KR')}개의 걱정을 비웠어요.`;
+          comfortCard.style.display = 'flex';
+          shredPlaceholder.style.opacity = '1';
+          shredRunBtn.disabled = false;
+        };
+
+        if (shredMode === 'shred') {
+          runShredAnimation(text, finish);
+        } else {
+          runFlyAnimation(text, finish);
+        }
+      });
+
+      function runShredAnimation(text, onDone) {
+        if (shredAnimId) cancelAnimationFrame(shredAnimId);
+        const { ctx, w, h } = setupHiDPI(shredCanvas);
+        const slotY = h * 0.42;
+        const paperW = Math.min(w * 0.62, 220);
+        const paperH = 128;
+        const paperX = (w - paperW) / 2;
+        const numStrips = 14;
+        const stripW = paperW / numStrips;
+        const strips = [];
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const paperColor = isDark ? '#EDE5DA' : '#FFFDF9';
+        const inkColor = '#5E534A';
+
+        let frame = 0;
+        const maxFrames = 140;
+
+        function step() {
+          frame++;
+          ctx.clearRect(0, 0, w, h);
+
+          const feedProgress = Math.min(1, frame / 78);
+          const curTopY = 26 + feedProgress * (slotY + paperH - 26);
+
+          // Draw uncut paper above slot
+          if (curTopY < slotY + paperH) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, w, slotY);
+            ctx.clip();
+
+            const drawY = 26 + feedProgress * (slotY + 12);
+            ctx.fillStyle = paperColor;
+            ctx.shadowColor = 'rgba(0,0,0,0.12)';
+            ctx.shadowBlur = 10;
+            roundRect(ctx, paperX, drawY - paperH + 100, paperW, paperH, 6);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Text preview on paper
+            ctx.fillStyle = inkColor;
+            ctx.font = '13px sans-serif';
+            const snippet = text.slice(0, 16) + (text.length > 16 ? '…' : '');
+            ctx.fillText(snippet, paperX + 14, drawY - paperH + 132);
+            for (let l = 1; l <= 4; l++) {
+              ctx.fillStyle = 'rgba(94,83,74,0.22)';
+              ctx.fillRect(paperX + 14, drawY - paperH + 132 + l * 18, paperW - 28 - (l % 2) * 32, 5);
+            }
+            ctx.restore();
+          }
+
+          // Spawn falling strips
+          if (frame < 84 && frame % 3 === 0) {
+            for (let i = 0; i < 3; i++) {
+              const idx = Math.floor(Math.random() * numStrips);
+              strips.push({
+                x: paperX + idx * stripW + stripW / 2,
+                y: slotY + 14,
+                vx: (Math.random() - 0.5) * 2.2,
+                vy: 1.6 + Math.random() * 2.6,
+                rot: (Math.random() - 0.5) * 0.4,
+                vrot: (Math.random() - 0.5) * 0.14,
+                len: 22 + Math.random() * 26,
+                alpha: 1
+              });
+            }
+          }
+
+          // Shredder bar
+          ctx.fillStyle = isDark ? '#3E3732' : '#4A423C';
+          roundRect(ctx, paperX - 24, slotY - 12, paperW + 48, 26, 8);
+          ctx.fill();
+          ctx.fillStyle = isDark ? '#1B1714' : '#26211E';
+          roundRect(ctx, paperX - 8, slotY - 2, paperW + 16, 6, 3);
+          ctx.fill();
+          ctx.fillStyle = '#D4755B';
+          ctx.beginPath();
+          ctx.arc(paperX + paperW + 12, slotY + 1, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Update strips
+          strips.forEach((s) => {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.08;
+            s.rot += s.vrot;
+            if (frame > 85) s.alpha -= 0.025;
+            if (s.alpha > 0) {
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, s.alpha);
+              ctx.translate(s.x, s.y);
+              ctx.rotate(s.rot);
+              ctx.fillStyle = paperColor;
+              ctx.fillRect(-stripW * 0.36, -s.len / 2, stripW * 0.72, s.len);
+              ctx.fillStyle = 'rgba(94,83,74,0.28)';
+              ctx.fillRect(-stripW * 0.22, -s.len * 0.3, stripW * 0.44, 3);
+              ctx.restore();
+            }
+          });
+
+          if (frame < maxFrames) {
+            shredAnimId = requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            onDone();
+          }
+        }
+        step();
+      }
+
+      function runFlyAnimation(text, onDone) {
+        if (shredAnimId) cancelAnimationFrame(shredAnimId);
+        const { ctx, w, h } = setupHiDPI(shredCanvas);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const paperColor = isDark ? '#F0E8DD' : '#FFFDF9';
+        const particles = [];
+
+        let frame = 0;
+        const maxFrames = 130;
+
+        function step() {
+          frame++;
+          ctx.clearRect(0, 0, w, h);
+          const t = frame / maxFrames;
+
+          if (t < 0.28) {
+            // Note shrinking/folding into plane
+            const p = t / 0.28;
+            const cx = w * 0.42;
+            const cy = h * 0.62;
+            const pw = 160 * (1 - p * 0.65);
+            const ph = 100 * (1 - p * 0.65);
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(-p * 0.32);
+            ctx.fillStyle = paperColor;
+            ctx.shadowColor = 'rgba(0,0,0,0.12)';
+            ctx.shadowBlur = 12;
+            roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 8);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(94,83,74,0.5)';
+            ctx.font = '12px sans-serif';
+            if (p < 0.6) {
+              ctx.fillText(text.slice(0, 12), -pw / 2 + 12, 4);
+            }
+            ctx.restore();
+          } else {
+            // Paper airplane soaring away
+            const fp = (t - 0.28) / 0.72;
+            const px = w * 0.22 + fp * w * 0.85;
+            const py = h * 0.64 - Math.sin(fp * Math.PI * 0.92) * h * 0.38 - fp * 40;
+            const scale = 1.15 - fp * 0.75;
+            const alpha = fp > 0.7 ? (1 - fp) / 0.3 : 1;
+
+            // Trail sparkles
+            if (frame % 2 === 0 && fp < 0.85) {
+              particles.push({
+                x: px - 14 * scale,
+                y: py + (Math.random() - 0.5) * 10,
+                vx: -1.4 - Math.random() * 1.4,
+                vy: (Math.random() - 0.5) * 0.9,
+                r: 2 + Math.random() * 3.2,
+                alpha: 0.75
+              });
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.translate(px, py);
+            ctx.rotate(-0.34 + fp * 0.22);
+            ctx.scale(scale, scale);
+
+            // Airplane shape
+            ctx.fillStyle = paperColor;
+            ctx.beginPath();
+            ctx.moveTo(28, 0);
+            ctx.lineTo(-22, -16);
+            ctx.lineTo(-10, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = isDark ? '#CFC4B7' : '#EAE0D3';
+            ctx.beginPath();
+            ctx.moveTo(28, 0);
+            ctx.lineTo(-10, 0);
+            ctx.lineTo(-22, 16);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Update wind particles
+          particles.forEach((pt) => {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.alpha -= 0.018;
+            if (pt.alpha > 0) {
+              ctx.fillStyle = `rgba(212, 165, 116, ${pt.alpha})`;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          if (frame < maxFrames) {
+            shredAnimId = requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            onDone();
+          }
+        }
+        step();
+      }
+
+      /* =======================================================
+         4. 오늘 뭐 먹지 메뉴 룰렛
+         ======================================================= */
+      const DEFAULT_MENUS = {
+        all: ['김치찌개', '삼겹살', '떡볶이', '초밥', '돈까스', '파스타', '치킨', '비빔밥', '마라탕', '칼국수'],
+        lunch: ['김치찌개', '제육볶음', '돈까스', '비빔밥', '쌀국수', '칼국수', '순대국밥', '냉면', '샐러드'],
+        dinner: ['삼겹살', '치킨', '족발', '마라탕', '파스타', '감자탕', '부대찌개', '닭갈비', '회/사시미'],
+        midnight: ['떡볶이', '라면', '보쌈', '피자', '군만두', '어묵탕', '닭발', '육회', '타코야끼'],
+        dessert: ['티라미수', '크로플', '망고빙수', '마카롱', '치즈케이크', '에그타르트', '아이스크림', '붕어빵']
+      };
+
+      const WHEEL_COLORS = [
+        '#E29578', '#83C5BE', '#E9C46A', '#9E90BC',
+        '#7FA6C9', '#D98CA0', '#96B39A', '#E0A96D'
+      ];
+
+      const rouletteCanvas = document.getElementById('rouletteCanvas');
+      const wheelPointer = document.getElementById('wheelPointer');
+      const wheelSpinBtn = document.getElementById('wheelSpinBtn');
+      const spinAgainBtn = document.getElementById('spinAgainBtn');
+      const excludeWinnerBtn = document.getElementById('excludeWinnerBtn');
+      const winnerBanner = document.getElementById('winnerBanner');
+      const winnerName = document.getElementById('winnerName');
+      const newMenuInput = document.getElementById('newMenuInput');
+      const addMenuBtn = document.getElementById('addMenuBtn');
+      const menuChips = document.getElementById('menuChips');
+      const menuCount = document.getElementById('menuCount');
+      const resetMenuPresetBtn = document.getElementById('resetMenuPresetBtn');
+      const rouletteCatBtns = document.querySelectorAll('.roulette-cat');
+
+      let activeCat = Storage.get(KEYS.rouletteCat, 'all');
+      if (!DEFAULT_MENUS[activeCat]) activeCat = 'all';
+
+      let savedMenus = Storage.get(KEYS.rouletteMenus, null);
+      if (!savedMenus || typeof savedMenus !== 'object') {
+        savedMenus = JSON.parse(JSON.stringify(DEFAULT_MENUS));
+      }
+
+      let wheelAngle = 0;
+      let isSpinning = false;
+      let lastWinnerIndex = -1;
+      let confettiParts = [];
+
+      function getCurrentMenus() {
+        if (!Array.isArray(savedMenus[activeCat]) || savedMenus[activeCat].length < 2) {
+          savedMenus[activeCat] = [...DEFAULT_MENUS[activeCat]];
+        }
+        return savedMenus[activeCat];
+      }
+
+      function saveMenus() {
+        Storage.set(KEYS.rouletteMenus, savedMenus);
+      }
+
+      function resizeWheelCanvas() {
+        setupHiDPI(rouletteCanvas);
+        drawWheel();
+      }
+
+      function drawWheel() {
+        const { ctx, w, h } = setupHiDPI(rouletteCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const items = getCurrentMenus();
+        const cx = w / 2;
+        const cy = h / 2;
+        const radius = Math.min(w, h) * 0.45;
+        const step = (Math.PI * 2) / items.length;
+
+        // Soft outer ring shadow
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 6, 0, Math.PI * 2);
+        ctx.fillStyle = cssVar('--bg-soft') || '#F2ECE3';
+        ctx.fill();
+        ctx.strokeStyle = cssVar('--border-strong') || '#D6C9B8';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+
+        items.forEach((label, i) => {
+          const start = wheelAngle + i * step;
+          const end = start + step;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, start, end);
+          ctx.closePath();
+          ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Label
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(start + step / 2);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          const fontSize = items.length > 12 ? 12 : (items.length > 8 ? 13.5 : 15);
+          ctx.font = `700 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+          const text = label.length > 8 ? label.slice(0, 7) + '…' : label;
+          ctx.shadowColor = 'rgba(45, 38, 34, 0.28)';
+          ctx.shadowBlur = 4;
+          ctx.fillText(text, radius - 16, 0);
+          ctx.restore();
+        });
+
+        // Subtle celebratory confetti overlay
+        confettiParts.forEach((c) => {
+          ctx.save();
+          ctx.globalAlpha = c.alpha;
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        });
+      }
+
+      function renderMenuChips() {
+        const items = getCurrentMenus();
+        menuCount.textContent = items.length;
+        menuChips.innerHTML = '';
+        items.forEach((item, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'menu-chip';
+          chip.textContent = item;
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.textContent = '×';
+          delBtn.title = `${item} 삭제`;
+          delBtn.setAttribute('aria-label', `${item} 삭제`);
+          delBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            if (items.length <= 2) {
+              showToast('최소 2개 이상의 메뉴가 필요해요');
+              return;
+            }
+            items.splice(idx, 1);
+            saveMenus();
+            renderMenuChips();
+            drawWheel();
+          });
+          chip.appendChild(delBtn);
+          menuChips.appendChild(chip);
+        });
+        rouletteCatBtns.forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
+      }
+
+      function addMenuItem() {
+        const val = newMenuInput.value.trim();
+        if (!val) return;
+        const items = getCurrentMenus();
+        if (items.includes(val)) {
+          showToast('이미 목록에 있는 메뉴예요');
+          return;
+        }
+        items.push(val);
+        saveMenus();
+        newMenuInput.value = '';
+        renderMenuChips();
+        drawWheel();
+        showToast(`'${val}' 메뉴를 추가했어요`);
+      }
+
+      function launchWheelConfetti() {
+        const rect = rouletteCanvas.getBoundingClientRect();
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        confettiParts = [];
+        for (let i = 0; i < 36; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2.5 + Math.random() * 4.5;
+          confettiParts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.5,
+            rot: Math.random() * 6,
+            vrot: (Math.random() - 0.5) * 0.25,
+            w: 6 + Math.random() * 4,
+            h: 4 + Math.random() * 4,
+            color: WHEEL_COLORS[i % WHEEL_COLORS.length],
+            alpha: 1
+          });
+        }
+        const animateConfetti = () => {
+          confettiParts.forEach((c) => {
+            c.x += c.vx;
+            c.y += c.vy;
+            c.vy += 0.14;
+            c.rot += c.vrot;
+            c.alpha -= 0.018;
+          });
+          confettiParts = confettiParts.filter((c) => c.alpha > 0.02);
+          drawWheel();
+          if (confettiParts.length > 0) requestAnimationFrame(animateConfetti);
+        };
+        animateConfetti();
+      }
+
+      function spinWheel() {
+        if (isSpinning) return;
+        const items = getCurrentMenus();
+        if (items.length < 2) return;
+
+        isSpinning = true;
+        wheelSpinBtn.disabled = true;
+        winnerBanner.classList.remove('show');
+
+        const startAngle = wheelAngle;
+        const extraTurns = 6 + Math.random() * 3;
+        const totalDelta = extraTurns * Math.PI * 2 + Math.random() * Math.PI * 2;
+        const duration = 4200;
+        const startTime = performance.now();
+        const step = (Math.PI * 2) / items.length;
+        let prevIndex = -1;
+
+        function easeOutQuart(t) {
+          return 1 - Math.pow(1 - t, 4);
+        }
+
+        function getPointerIndex(angle) {
+          // Pointer is at top (-PI/2)
+          const pointerAngle = (-Math.PI / 2 - angle) % (Math.PI * 2);
+          const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+          return Math.floor(normalized / step) % items.length;
+        }
+
+        function frame(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          wheelAngle = startAngle + totalDelta * easeOutQuart(t);
+
+          const curIdx = getPointerIndex(wheelAngle);
+          if (curIdx !== prevIndex && t < 0.99) {
+            prevIndex = curIdx;
+            AudioEngine.playTick();
+            wheelPointer.classList.add('tick');
+            setTimeout(() => wheelPointer.classList.remove('tick'), 70);
+          }
+
+          drawWheel();
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            isSpinning = false;
+            wheelSpinBtn.disabled = false;
+            lastWinnerIndex = getPointerIndex(wheelAngle);
+            winnerName.textContent = items[lastWinnerIndex];
+            winnerBanner.classList.add('show');
+            AudioEngine.playWin();
+            launchWheelConfetti();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      rouletteCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isSpinning) return;
+          activeCat = btn.dataset.cat;
+          Storage.set(KEYS.rouletteCat, activeCat);
+          winnerBanner.classList.remove('show');
+          renderMenuChips();
+          drawWheel();
+        });
+      });
+
+      addMenuBtn.addEventListener('click', addMenuItem);
+      newMenuInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addMenuItem();
+        }
+      });
+
+      resetMenuPresetBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        savedMenus[activeCat] = [...DEFAULT_MENUS[activeCat]];
+        saveMenus();
+        renderMenuChips();
+        drawWheel();
+        showToast('기본 메뉴 목록으로 복원했어요');
+      });
+
+      wheelSpinBtn.addEventListener('click', spinWheel);
+      spinAgainBtn.addEventListener('click', spinWheel);
+      excludeWinnerBtn.addEventListener('click', () => {
+        if (isSpinning || lastWinnerIndex < 0) return;
+        const items = getCurrentMenus();
+        if (items.length <= 2) {
+          showToast('최소 2개는 남겨두어야 해요');
+          return;
+        }
+        const removed = items.splice(lastWinnerIndex, 1)[0];
+        lastWinnerIndex = -1;
+        saveMenus();
+        winnerBanner.classList.remove('show');
+        renderMenuChips();
+        drawWheel();
+        showToast(`'${removed}'을(를) 제외했어요`);
+      });
+
+      renderMenuChips();
+
+      /* =======================================================
+         5. 감성 D-Day 위젯 페이지
+         ======================================================= */
+      const DDAY_EMOJIS = ['✈️', '🎂', '🌿', '💍', '🎓', '🏠', '🎵', '☕', '🎁', '💪', '🌅', '📚'];
+      const DDAY_THEMES = [
+        { id: 'terracotta', color: '#D4755B', label: '테라코타' },
+        { id: 'sage', color: '#6B9080', label: '세이지' },
+        { id: 'honey', color: '#D99B43', label: '허니' },
+        { id: 'lavender', color: '#8B7EA8', label: '라벤더' },
+        { id: 'sky', color: '#5E8CAD', label: '스카이' },
+        { id: 'rose', color: '#C9768A', label: '로즈' }
+      ];
+
+      function toISODateLocal(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysLocal(base, days) {
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+        return toISODateLocal(d);
+      }
+
+      function parseLocalDate(isoStr) {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function defaultDDays() {
+        const today = new Date();
+        return [
+          {
+            id: 'dd_sample_1',
+            title: '기분 좋은 주말 여행 떠나기',
+            date: addDaysLocal(today, 24),
+            startDate: addDaysLocal(today, -6),
+            theme: 'sky',
+            emoji: '✈️',
+            pinned: true
+          },
+          {
+            id: 'dd_sample_2',
+            title: '나를 위한 작은 휴식 프로젝트',
+            date: addDaysLocal(today, 7),
+            startDate: addDaysLocal(today, -7),
+            theme: 'sage',
+            emoji: '🌿',
+            pinned: false
+          },
+          {
+            id: 'dd_sample_3',
+            title: '매일 기록하기 시작한 날',
+            date: addDaysLocal(today, -18),
+            startDate: addDaysLocal(today, -18),
+            theme: 'terracotta',
+            emoji: '☕',
+            pinned: false
+          }
+        ];
+      }
+
+      let ddays = Storage.get(KEYS.ddays, null);
+      if (!Array.isArray(ddays)) {
+        ddays = defaultDDays();
+        Storage.set(KEYS.ddays, ddays);
+      }
+
+      const ddayGrid = document.getElementById('ddayGrid');
+      const openAddDdayBtn = document.getElementById('openAddDdayBtn');
+      const ddayModalBackdrop = document.getElementById('ddayModalBackdrop');
+      const closeDdayModalBtn = document.getElementById('closeDdayModalBtn');
+      const cancelDdayModalBtn = document.getElementById('cancelDdayModalBtn');
+      const ddayForm = document.getElementById('ddayForm');
+      const ddayModalTitle = document.getElementById('ddayModalTitle');
+      const ddayEditId = document.getElementById('ddayEditId');
+      const ddayTitleInput = document.getElementById('ddayTitleInput');
+      const ddayDateInput = document.getElementById('ddayDateInput');
+      const ddayStartInput = document.getElementById('ddayStartInput');
+      const ddayPinInput = document.getElementById('ddayPinInput');
+      const ddayEmojiGrid = document.getElementById('ddayEmojiGrid');
+      const ddayColorRow = document.getElementById('ddayColorRow');
+
+      let selectedEmoji = DDAY_EMOJIS[0];
+      let selectedTheme = DDAY_THEMES[0].id;
+
+      function renderModalPickers() {
+        ddayEmojiGrid.innerHTML = '';
+        DDAY_EMOJIS.forEach((em) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'emoji-btn' + (selectedEmoji === em ? ' active' : '');
+          btn.textContent = em;
+          btn.addEventListener('click', () => {
+            selectedEmoji = em;
+            renderModalPickers();
+          });
+          ddayEmojiGrid.appendChild(btn);
+        });
+
+        ddayColorRow.innerHTML = '';
+        DDAY_THEMES.forEach((th) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'color-dot' + (selectedTheme === th.id ? ' active' : '');
+          btn.style.background = th.color;
+          btn.title = th.label;
+          btn.setAttribute('aria-label', th.label);
+          btn.addEventListener('click', () => {
+            selectedTheme = th.id;
+            renderModalPickers();
+          });
+          ddayColorRow.appendChild(btn);
+        });
+      }
+
+      function openDdayModal(item = null) {
+        if (item) {
+          ddayModalTitle.textContent = 'D-Day 수정하기';
+          ddayEditId.value = item.id;
+          ddayTitleInput.value = item.title;
+          ddayDateInput.value = item.date;
+          ddayStartInput.value = item.startDate || '';
+          ddayPinInput.checked = !!item.pinned;
+          selectedEmoji = item.emoji || DDAY_EMOJIS[0];
+          selectedTheme = item.theme || DDAY_THEMES[0].id;
+        } else {
+          ddayModalTitle.textContent = '새 D-Day 추가';
+          ddayEditId.value = '';
+          ddayTitleInput.value = '';
+          ddayDateInput.value = addDaysLocal(new Date(), 30);
+          ddayStartInput.value = toISODateLocal(new Date());
+          ddayPinInput.checked = false;
+          selectedEmoji = DDAY_EMOJIS[0];
+          selectedTheme = DDAY_THEMES[0].id;
+        }
+        renderModalPickers();
+        ddayModalBackdrop.classList.add('open');
+        ddayTitleInput.focus();
+      }
+
+      function closeDdayModal() {
+        ddayModalBackdrop.classList.remove('open');
+      }
+
+      function computeDDayInfo(item) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const target = parseLocalDate(item.date);
+        const diffDays = Math.round((target - today) / 86400000);
+
+        let badgeText = 'D-Day';
+        let statusText = '드디어 오늘이에요!';
+        let pct = 100;
+
+        if (diffDays > 0) {
+          badgeText = `D-${diffDays}`;
+          statusText = `${diffDays}일 남았어요`;
+          if (item.startDate) {
+            const start = parseLocalDate(item.startDate);
+            const totalSpan = Math.max(1, Math.round((target - start) / 86400000));
+            const passed = Math.round((today - start) / 86400000);
+            pct = Math.max(0, Math.min(100, Math.round((passed / totalSpan) * 100)));
+          } else {
+            pct = Math.max(5, Math.min(95, 100 - Math.min(95, diffDays)));
+          }
+        } else if (diffDays < 0) {
+          const past = Math.abs(diffDays);
+          badgeText = `D+${past}`;
+          statusText = `${past}일째 지나고 있어요`;
+          pct = 100;
+        }
+
+        return { diffDays, badgeText, statusText, pct };
+      }
+
+      function formatKoreanDate(iso) {
+        const d = parseLocalDate(iso);
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} (${days[d.getDay()]})`;
+      }
+
+      function renderDDays() {
+        ddayGrid.innerHTML = '';
+        if (ddays.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'dday-empty';
+          empty.innerHTML = '<div style="font-size:2rem; margin-bottom:8px;">🗓️</div><div style="font-weight:700; color:var(--text);">등록된 D-Day가 아직 없어요</div><div style="font-size:0.84rem; margin-top:4px;">오른쪽 상단 버튼을 눌러 소중한 날을 추가해 보세요.</div>';
+          ddayGrid.appendChild(empty);
+          return;
+        }
+
+        const sorted = [...ddays].sort((a, b) => {
+          if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+          const ia = computeDDayInfo(a).diffDays;
+          const ib = computeDDayInfo(b).diffDays;
+          // Upcoming (including today) first, soonest at top; then past most recent
+          if (ia >= 0 && ib >= 0) return ia - ib;
+          if (ia >= 0) return -1;
+          if (ib >= 0) return 1;
+          return ib - ia;
+        });
+
+        sorted.forEach((item) => {
+          const info = computeDDayInfo(item);
+          const card = document.createElement('article');
+          card.className = `dday-card theme-${item.theme || 'terracotta'}`;
+
+          const top = document.createElement('div');
+          top.className = 'dday-top';
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'dday-icon-wrap';
+          iconWrap.textContent = item.emoji || '✨';
+
+          const actions = document.createElement('div');
+          actions.className = 'dday-actions';
+
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          pinBtn.className = 'dday-icon-action' + (item.pinned ? ' pinned' : '');
+          pinBtn.textContent = item.pinned ? '★' : '☆';
+          pinBtn.title = item.pinned ? '고정 해제' : '상단 고정';
+          pinBtn.addEventListener('click', () => {
+            item.pinned = !item.pinned;
+            Storage.set(KEYS.ddays, ddays);
+            renderDDays();
+            showToast(item.pinned ? '상단에 고정했어요' : '고정을 해제했어요');
+          });
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'dday-icon-action';
+          editBtn.textContent = '✎';
+          editBtn.title = '수정';
+          editBtn.addEventListener('click', () => openDdayModal(item));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'dday-icon-action';
+          delBtn.textContent = '🗑';
+          delBtn.title = '삭제';
+          delBtn.addEventListener('click', () => {
+            ddays = ddays.filter((x) => x.id !== item.id);
+            Storage.set(KEYS.ddays, ddays);
+            renderDDays();
+            showToast(`'${item.title}' 카드를 삭제했어요`);
+          });
+
+          actions.append(pinBtn, editBtn, delBtn);
+          top.append(iconWrap, actions);
+
+          const mid = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'dday-title';
+          title.textContent = item.title;
+          const dateEl = document.createElement('div');
+          dateEl.className = 'dday-date tabular';
+          dateEl.textContent = formatKoreanDate(item.date);
+          mid.append(title, dateEl);
+
+          const countEl = document.createElement('div');
+          countEl.className = 'dday-count tabular';
+          countEl.textContent = info.badgeText;
+
+          const barWrap = document.createElement('div');
+          const subMeta = document.createElement('div');
+          subMeta.className = 'dday-sub-meta';
+          subMeta.innerHTML = `<span>${info.statusText}</span><span class="tabular">${info.pct}%</span>`;
+          const bar = document.createElement('div');
+          bar.className = 'dday-bar';
+          const fill = document.createElement('div');
+          fill.className = 'dday-bar-fill';
+          fill.style.width = `${info.pct}%`;
+          bar.appendChild(fill);
+          barWrap.append(subMeta, bar);
+
+          card.append(top, mid, countEl, barWrap);
+          ddayGrid.appendChild(card);
+        });
+      }
+
+      openAddDdayBtn.addEventListener('click', () => openDdayModal(null));
+      closeDdayModalBtn.addEventListener('click', closeDdayModal);
+      cancelDdayModalBtn.addEventListener('click', closeDdayModal);
+      ddayModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === ddayModalBackdrop) closeDdayModal();
+      });
+
+      ddayForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = ddayTitleInput.value.trim();
+        const date = ddayDateInput.value;
+        const startDate = ddayStartInput.value || toISODateLocal(new Date());
+        if (!title || !date) return;
+
+        const id = ddayEditId.value;
+        if (id) {
+          const target = ddays.find((x) => x.id === id);
+          if (target) {
+            target.title = title;
+            target.date = date;
+            target.startDate = startDate;
+            target.emoji = selectedEmoji;
+            target.theme = selectedTheme;
+            target.pinned = ddayPinInput.checked;
+          }
+          showToast('D-Day를 수정했어요');
+        } else {
+          ddays.push({
+            id: 'dd_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            title,
+            date,
+            startDate,
+            emoji: selectedEmoji,
+            theme: selectedTheme,
+            pinned: ddayPinInput.checked
+          });
+          showToast('새 D-Day 카드를 추가했어요');
+        }
+        Storage.set(KEYS.ddays, ddays);
+        closeDdayModal();
+        renderDDays();
+      });
+
+      renderDDays();
+
+      /* ================= INIT & RESIZE ================= */
+      window.addEventListener('resize', () => {
+        resizeTimerCanvas();
+        resizeShredCanvas();
+        resizeWheelCanvas();
+      });
+
+      window.addEventListener('load', () => {
+        resizeTimerCanvas();
+        resizeShredCanvas();
+        resizeWheelCanvas();
+        updateTimerReadout();
+        requestAnimationFrame(timerTick);
+      });
+    })();
+  </script>
+</body>
+</html>
